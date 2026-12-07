@@ -51,3 +51,8 @@ of just so i can compare with the actual image.
 
 ## Evaluation
 
+As of 12-7-26, I have entered 3 different submissions. One was frozen ResNet18 model with a score of 9.49. Next was unfrozen ResNet18 model with a score of 8.73, and finally the the Deit Tiny frozen model with 7.64. All these scores were made before the full testing images were released. Small improvements, but still on the lower end of the competition.
+
+| Image | ResNet18 frozen | ResNet18 Unfrozen | Deit Tiny frozen | Diet Tiny Unfrozen |
+| --- | --- | --- | --- | ---|
+| 1ncbp1sz.jpg | 74.176 | 69.221 | 
