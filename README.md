@@ -1,7 +1,9 @@
 # CAP6415 Competition - Generative Prompt Age Estimation
 
 **Raul Chavez - Z23688680**
+
 **Professor Adzic**
+
 **Last edit: 12-7-26**
 
 ## Overview
@@ -25,4 +27,14 @@ images of toddlers and teenagers than adults. If there arent enough toddler and 
 
 ## Data Pipelining & Training and Evaluation
 
+<img width="1089" height="584" alt="Augmented_images" src="https://github.com/user-attachments/assets/4d40aedc-d851-4df9-9a49-0bac24902b46" />
 
+Again, im using ImageNet pre-trained models for transfer learning. In the image above, theses some data augmentations, of horizontal flip and a small blurring effect. I data to resize the images in order to 
+better fit the model im using. Here I split the training and validation sets to 80 - 20. I mentioned before, I tried to capture the different age brackets so I tried using a weighted random sampler. I wasn't
+entirely sure if i implemented corrected, because in my evaluation, the results for images seemed really off. So in the end, I didnt include this weighted random sampler. Still its commented in the code if you
+wanted to try to re implement it.
+
+Next is regular model training. Trained each model for 100 epochs, different learning rate if its the frozen or unfrozen model (will talk more about this in the next section), and and early stopping mechanism.
+I used Adam optimizer and MSE loss for criterion. Throughout the training, the best weights are saved based on the validation RMSE. By default, if no improvements are made after 10 iterations, training is stopped early.
+
+## Models
