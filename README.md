@@ -37,4 +37,17 @@ wanted to try to re implement it.
 Next is regular model training. Trained each model for 100 epochs, different learning rate if its the frozen or unfrozen model (will talk more about this in the next section), and and early stopping mechanism.
 I used Adam optimizer and MSE loss for criterion. Throughout the training, the best weights are saved based on the validation RMSE. By default, if no improvements are made after 10 iterations, training is stopped early.
 
+When the model is finished training, the fill test predictions in order to create and save the a csv for the kaggle competition.
+
 ## Models
+
+As mention before, im using ResNet18 and Deit Tiny. For both, I have a frozen and unfrozen models. Frozen models only have the fully connected layers changed, while the weights in the other layers are frozen. Unfrozen models have the same changes of
+frozen model, but the layer before the fully connected weights are not frozen. To avoid posting all the diagrams of each model, I'll just describe the ResNet 18 unfrozen model. 
+
+<img width="1088" height="396" alt="ResNet-18 unfrozen transfer learning diagram" src="https://github.com/user-attachments/assets/9f328039-cc4d-4c52-9962-823c1d9963fc" />
+
+All the models had this effect where they each dipped very low after a few epochs. After that dip, the validation RMSE ranges from 8.40-6.60. After each training, I build the model again, loading in the best weights and create the csv submission file, and print out the head
+of just so i can compare with the actual image.
+
+## Evaluation
+
