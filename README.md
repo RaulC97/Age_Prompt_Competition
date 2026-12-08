@@ -1,4 +1,4 @@
-# CAP6415 Competition - Generative Prompt Age Estimation
+# CAP6415 Computer Vision Competition - Generative Prompt Age Estimation
 
 **Raul Chavez - Z23688680**
 
@@ -53,6 +53,28 @@ of just so i can compare with the actual image.
 
 As of 12-7-26, I have entered 3 different submissions. One was frozen ResNet18 model with a score of 9.49. Next was unfrozen ResNet18 model with a score of 8.73, and finally the the Deit Tiny frozen model with 7.64. All these scores were made before the full testing images were released. Small improvements, but still on the lower end of the competition.
 
+* ResNet 18 Frozen: 9.49 RMSE
+* ResNet 18 Unfrozen: 8.73 RSME
+* Deit Tiny Frozen: 7.64 RMSE
+
 | Image | ResNet18 frozen | ResNet18 Unfrozen | Deit Tiny frozen | Diet Tiny Unfrozen |
-| --- | --- | --- | --- | ---|
-| 1ncbp1sz.jpg | 74.176 | 69.221 | 
+| :--- | :--- | :--- | :--- | :---|
+| <img width="100" height="100" alt="1ncbp1sz" src="https://github.com/user-attachments/assets/13a3861e-3310-40df-9b18-12a4ebecd9af" /> | 74.176 | 69.221 | 74.833 | 73.538 |
+| <img width="100" height="100" alt="2vj3fiob" src="https://github.com/user-attachments/assets/1d1d1f0b-9a87-4753-9bf7-08607b7e80da" /> | 41.369 | 44.252 | 37.802 | 42.666 |
+| <img width="100" height="100" alt="36l97l2t" src="https://github.com/user-attachments/assets/1b713c1c-f9bb-426b-88f2-4d0165e3239a" /> | 55.892 | 41.062 | 33.386 | 49.007 |
+| <img width="100" height="100" alt="4biae6kf" src="https://github.com/user-attachments/assets/7d70bb07-2b0c-4a0d-af22-8953d36570fb" /> | 84.100 | 90.661 | 87.992 | 94.874 |
+| <img width="100" height="100" alt="4ohr7yet" src="https://github.com/user-attachments/assets/d025c35d-950c-4465-b417-7825e9ac6c4c" /> | 89.278 | 82.609 | 78.952 | 88.673 |
+| <img width="100" height="100" alt="4wp47t38" src="https://github.com/user-attachments/assets/200e21d2-d343-42ce-98d7-434decb24132" /> | 9.791 | 7.761 | 4.965 | 3.233 |
+| <img width="100" height="100" alt="5b8fsiol" src="https://github.com/user-attachments/assets/4b2913e3-c7ab-49f7-af87-1311b0262a78" /> | 21.072 | 20.625 | 31.451 | 28.106 |
+| <img width="100" height="100" alt="70zdlvrq" src="https://github.com/user-attachments/assets/8e026bb8-0afb-4850-83c7-ff3f02cdafd2" /> | 83.874 | 78.934 | 73.914 | 84.764 |
+| <img width="100" height="100" alt="756vu5xn" src="https://github.com/user-attachments/assets/af27d957-564c-4885-bd1f-a5e1991ba221" /> | 58.516 | 61.035 | 57.104 | 53.018 |
+| <img width="100" height="100" alt="994kcvs4" src="https://github.com/user-attachments/assets/1072364c-a0b1-4a65-b1e2-7768b4354df5" /> | 16.190 | 15.433 | 13.777 | 9.614 |
+
+
+Looking at the images, all the models are struggling with the toddlers, teenagers and young adults. For more examples look at the up in the Evaluation section in the ipynb.
+
+## Future Improvements
+
+Instead of using a pre trained model based on ImageNet we I could have used one that was trained on faces instead. I believe that was we saw that dip in the loss diagram above, because the model is still trying to match objects instead of ages.
+
+Another improvement that could be made is to implement the weight random sample. If i figured out how to properly implement it, I believe the training would improve, improving the score. Thinking about it, I could have used  k fold validation as well.
