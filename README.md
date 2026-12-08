@@ -73,6 +73,8 @@ As of 12-7-26, I have entered 3 different submissions. One was frozen ResNet18 m
 
 Looking at the images, all the models are struggling with the toddlers, teenagers and young adults. For more examples look at the up in the Evaluation section in the ipynb.
 
+**For my final submission, I selected the Deit Tiny unfrozen model. I think it gives me the best result between younger age images and older age images. Please look at Raul_Chavez_submission_4.csv file**
+
 ## Future Improvements
 
 Instead of using a pre trained model based on ImageNet we I could have used one that was trained on faces instead. I believe that was we saw that dip in the loss diagram above, because the model is still trying to match objects instead of ages.
